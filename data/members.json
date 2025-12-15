@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a8fc7e3d-8634-40b5-b8bf-93b95e7f7277",
+    "firstName": "Tadesse",
+    "lastName": "Adhanom",
+    "phone": "000",
+    "plan": "monthly",
+    "feePaid": "no",
+    "approved": true,
+    "createdAt": "2025-12-14T15:45:04.017Z",
+    "approvedAt": "2025-12-14T15:45:04.049Z"
+  },
+  {
+    "id": "001a6771-3535-424c-ac1f-63bd97e4e84f",
+    "firstName": "XYZ",
+    "lastName": "ZZ",
+    "phone": "(206) 571-7601",
+    "plan": "monthly",
+    "feePaid": "yes",
+    "approved": true,
+    "createdAt": "2025-12-15T00:11:11.539Z",
+    "approvedAt": "2025-12-15T00:12:06.227Z"
+  }
+]

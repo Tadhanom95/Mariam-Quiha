@@ -1,0 +1,27 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "test:e2e": "node tests/e2e/home.js",
+    "sharpen": "node scripts/sharpen.js uploads/images/1765757056668-624176241.jpg",
+    "set-bg": "node scripts/select-bg.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.18.2",
+    "multer": "^2.0.2",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "puppeteer": "^20.8.1",
+    "sharp": "^0.32.1"
+  }
+}

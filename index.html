@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deki Quiha Community</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+  <div class="logo">Deki Quiha Community</div>
+
+  <div class="navbar-right">
+    <!-- Home button -->
+    <a href="#" id="homeBtn" class="home-btn">Home</a>
+
+    <!-- Menu button -->
+    <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="dropdownMenu">
+      ☰ Menu
+    </button>
+
+    <!-- Dropdown menu -->
+    <ul id="dropdownMenu" class="dropdown-menu" aria-hidden="true">
+      <li><a href="#" id="openJoin">Join</a></li>
+      <li><a href="#" id="openMembers">Members</a></li>
+      <li><a href="#" id="openDonate">Donate</a></li>
+      <li><a href="#" id="openContact">Contact</a></li>
+      <li><a href="gallery.html" id="openPhotos">Photos</a></li>
+    </ul>
+  </div>
+</header>
+
+
+  <!-- HERO removed per request -->
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <section id="membersSection" class="section hidden">
+      <h2>Members</h2>
+      <div id="membersList" class="members-list">Loading...</div>
+    </section>
+
+  </main>
+
+  <!-- About (footer) -->
+  <footer id="aboutSection" class="section bg-section">
+    <div class="overlay"></div>
+    <div class="about-content">
+      <h2>About</h2>
+      <p>The Deki Quiha Community is a volunteer-driven neighborhood group dedicated to supporting local events, sharing resources, and building lasting connections. This site helps members join, donate, view community photos, and get in touch. If you'd like to contribute or host an event, please reach out via the Contact form.</p>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <!-- Join Modal -->
+  <div class="modal" id="joinModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close joinClose" aria-label="close">&times;</button>
+      <h2>Join the Community</h2>
+      <form id="joinForm">
+        <label>First Name</label><input name="firstName" required />
+        <label>Last Name</label><input name="lastName" required />
+        <label>Phone</label><input name="phone" type="tel" />
+        <label>Membership Plan</label>
+        <select name="plan" required>
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+        <label>Fee Paid?</label>
+        <select name="feePaid" required>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Submit</button>
+          <button type="button" class="btn-secondary" data-close="joinModal">Cancel</button>
+        </div>
+        <p class="small-note">After submitting, your request will await admin approval.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Donate Modal -->
+  <div class="modal" id="donateModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close donateClose" aria-label="close">&times;</button>
+      <h2>Donate</h2>
+      <form id="donateForm">
+        <label>Your Name</label><input name="donorName" required />
+        <label>Phone</label><input name="donorPhone" type="tel" />
+        <label>Amount (USD)</label><input name="donation" type="number" min="1" required />
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Donate</button>
+          <button type="button" class="btn-secondary" data-close="donateModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal" id="contactModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close contactClose" aria-label="close">&times;</button>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:tademan1212@gmail.com">tademan1212@gmail.com</a></p>
+      <p>Phone: <a href="tel:+12064035700">206-403-5700</a></p>
+    </div>
+  </div>
+
+  <!-- Photo Upload Modal (admin) -->
+  <div class="modal" id="photoModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close photoClose" aria-label="close">&times;</button>
+      <h2>Upload Community Photo (Admin Only)</h2>
+      <form id="photoForm" enctype="multipart/form-data">
+        <label>Select Photo</label><input type="file" name="photo" accept="image/*" required />
+        <p class="small-note">You must be signed in as admin to upload photos (use the Admin dashboard).</p>
+        <div class="form-actions">
+          <button class="submit-btn" type="submit">Upload</button>
+          <button type="button" class="btn-secondary" data-close="photoModal">Cancel</button>
+        </div>
+        <p id="photoUploadMessage" class="small-note"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

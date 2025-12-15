@@ -1,0 +1,252 @@
+/* Reset & base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  /* Use a single page background image (fallback color kept) */
+  background: #f4f6f8 url("/uploads/images/1765761825151-233470472.jpg") center/cover fixed no-repeat;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Make footer sit at page bottom when content is short */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.content { flex: 1; }
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: #18324a;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo { font-weight: 700; font-size: 18px; }
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between Home and Menu */
+  position: relative; /* for dropdown positioning */
+}
+
+/* Home button */
+.home-btn {
+  padding: 6px 12px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.home-btn:hover {
+  background-color: #45a049;
+}
+
+/* Menu button */
+.menu-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  background: #fff;
+  border-radius: 8px;
+  width: 190px;
+  box-shadow: 0 8px 24px rgba(19, 34, 47, 0.25);
+  list-style: none;
+  padding: 8px 0;
+  display: none;
+  z-index: 1100;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 14px;
+  color: #18324a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dropdown-menu li a:hover {
+  background: #f1f5f8;
+}
+
+/* HERO */
+.hero {
+  height: 60vh;
+  /* Hero uses page background (no separate image) */
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* overlay class used in index.html */
+.overlay, .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: transparent; }
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  padding: 12px;
+  max-width: 900px;
+  /* gentle white panel to keep text legible over varied photos */
+  background: rgba(255,255,255,0.88);
+  color: #0b1720;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(10,18,24,0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.hero-content h1 { font-size: 36px; margin: 0 0 10px; }
+.hero-content p { margin: 0 0 20px; font-size: 16px; opacity: 0.95; }
+
+.hero-btn {
+  background: #fff;
+  color: #18324a;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* SECTION */
+.section {
+  background: #fff;
+  margin: -36px auto 24px;
+  padding: 24px;
+  border-radius: 10px;
+  max-width: 1000px;
+  box-shadow: 0 6px 18px rgba(23,50,74,0.06);
+}
+
+
+/* Make hero and about visually consistent: full-bleed, overlayed, centered content */
+.bg-section {
+  position: relative;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 48px 20px;
+  margin: 0 0 24px 0;
+  max-width: none;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#bg-section .overlay { position: absolute; inset: 0; background: transparent; }
+.bg-section .overlay { position: absolute; inset: 0; background: transparent; }
+
+/* improve text legibility on the photo without a dark overlay */
+.hero-content h1, .bg-section h2 { color: #0b1720; text-shadow: none; }
+.hero-content p, .bg-section p { color: #0b1720; text-shadow: none; }
+.hero-content, .bg-section .about-content { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; text-align: center; }
+.bg-section .about-content { background: rgba(255,255,255,0.88); color: #0b1720; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(10,18,24,0.12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero-content h1, .bg-section h2 { margin: 0 0 12px; }
+.hero-content p, .bg-section p { margin: 0; }
+
+#aboutSection { /* apply shared section behavior */ }
+
+@media (max-width: 480px) {
+  #aboutSection { padding: 18px 12px; }
+  #aboutSection h2 { font-size: 20px; }
+  .hero-content, .bg-section .about-content { padding: 14px; }
+}
+
+/* Utility hidden class (used to hide sections like members) */
+.hidden { display: none !important; }
+
+/* MODAL (simple centered panels with overlay) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[aria-hidden="false"] { display: flex; }
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 10px;
+  padding: 18px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-content h2 { margin-top: 6px; }
+
+/* Forms */
+label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; color: #18324a; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d9e2ea;
+  margin-top: 6px;
+  font-size: 14px;
+}
+textarea { min-height: 90px; resize: vertical; }
+
+.form-actions { display: flex; gap: 8px; margin-top: 16px; }
+.submit-btn {
+  background: #18324a;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-secondary { background: transparent; border: 1px solid #d9e2ea; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+
+.small-note { font-size: 12px; color: #5b6b77; margin-top: 10px; }
+
+/* Members list */
+.members-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.member-card {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eef5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.member-meta { font-size: 14px; }

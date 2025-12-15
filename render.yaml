@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: deki-quiha
+    env: node
+    plan: free
+    branch: main
+    buildCommand: "npm ci"
+    startCommand: "node server.js"
+    envVars:
+      - key: ADMIN_PASS
+        value: "__SET_ME_IN_DASHBOARD__"
+      - key: NODE_ENV
+        value: "production"

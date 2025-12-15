@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin - Deki Quiha Community</title>
+<style>
+  body{font-family:Arial;padding:18px;background:#f3f6f8;color:#15364b}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  h1{margin:0}
+  .card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(2,20,30,0.06);margin-bottom:12px}
+  button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+  .approve{background:#1b7a3a;color:#fff}
+  .reject{background:#b83232;color:#fff;margin-left:8px}
+  .del{background:#b83232;color:#fff;margin-left:8px}
+  .small{font-size:13px;color:#556b75}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card img{width:100%;max-width:100%;height:160px;object-fit:cover;display:block;border-radius:6px}
+  @media(max-width:760px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header><h1>Admin Dashboard</h1><div><a href="index.html">Back to site</a></div></header>
+
+<div id="loginCard" class="card">
+  <h3>Sign in as Admin</h3>
+  <p class="small">Enter admin password to manage members & photos.</p>
+  <input id="adminPass" type="password" placeholder="admin password" />
+  <button id="signIn" style="margin-top:8px">Sign in</button>
+  <p id="loginMsg" class="small"></p>
+</div>
+
+<div id="adminArea" style="display:none">
+  <div class="grid">
+    <div>
+      <h2>Pending Members</h2>
+      <div id="pendingList"></div>
+    </div>
+
+    <div>
+      <h2>Approved Members</h2>
+      <div id="approvedList"></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:18px">Photos</h2>
+  <div class="card">
+    <h3>Upload Photo</h3>
+    <form id="adminPhotoForm" enctype="multipart/form-data">
+      <input id="adminPhotoFile" type="file" name="photo" accept="image/*" required />
+      <div style="margin-top:8px">
+        <button id="uploadPhotoBtn" type="submit">Upload</button>
+        <span id="uploadMsg" class="small" style="margin-left:8px"></span>
+      </div>
+    </form>
+  </div>
+  <div id="photosList"></div>
+</div>
+
+<script>
+  // Sign in via server endpoint; server sets an HttpOnly cookie on success
+  document.getElementById('signIn').addEventListener('click', async () => {
+    const pass = document.getElementById('adminPass').value;
+    if (!pass) return alert('Enter password');
+    try {
+      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adminPass: pass }), credentials: 'same-origin' });
+      const j = await res.json();
+      if (j.success) {
+        document.getElementById('adminPass').value = '';
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('adminArea').style.display = 'block';
+        loadPending();
+        loadApproved();
+        loadPhotos();
+      } else {
+        document.getElementById('loginMsg').textContent = j.error || 'Invalid password';
+      }
+    } catch (e) { document.getElementById('loginMsg').textContent = 'Network error'; }
+  });
+
+  async function loadPending(){
+    const res = await fetch('/api/pending'); const pending = await res.json();
+    const root = document.getElementById('pendingList'); root.innerHTML = '';
+    if (!Array.isArray(pending) || pending.length === 0) { root.innerHTML = '<p>No pending members</p>'; return; }
+    pending.forEach(m=>{
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `<strong>${m.firstName} ${m.lastName}</strong><div>Phone: ${m.phone}</div><div>Plan: ${m.plan} — Fee Paid: ${m.feePaid}</div>`;
+      const approve = document.createElement('button'); approve.className='approve'; approve.textContent='Approve';
+      approve.onclick = async ()=>{ const r = await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id}), credentials: 'same-origin'}); const j = await r.json(); if (j.success){ el.remove(); loadApproved(); } else alert('Error: '+(j.error||'unknown')) };
+      const reject = document.createElement('button'); reject.className='reject'; reject.textContent='Reject';
+      reject.onclick = async ()=>{ if (!confirm('Reject this request?')) return; const r = await fetch('/api/reject',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id}), credentials: 'same-origin'}); const j = await r.json(); if (j.success){ el.remove(); } else alert('Error: '+(j.error||'unknown')) };
+      el.appendChild(approve); el.appendChild(reject); root.appendChild(el);
+    });
+  }
+
+  async function loadApproved(){
+    const res = await fetch('/api/members'); const members = await res.json();
+    const root = document.getElementById('approvedList'); root.innerHTML = '';
+    if (!Array.isArray(members) || members.length === 0) { root.innerHTML = '<p>No approved members</p>'; return; }
+    members.forEach(m=>{ const el=document.createElement('div'); el.className='card'; el.innerHTML = `<strong>${m.firstName} ${m.lastName}</strong><div>${m.phone}</div><div>Plan: ${m.plan}</div>`; root.appendChild(el); });
+  }
+
+  async function loadPhotos(){
+    const res = await fetch('/api/photos'); const photos = await res.json();
+    const root = document.getElementById('photosList'); root.innerHTML = '';
+    if (!Array.isArray(photos) || photos.length === 0){ root.innerHTML = '<p>No photos</p>'; return; }
+    photos.forEach(p=>{
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `<img src="${p.url}" alt="photo"><div style="margin-top:8px;word-break:break-word">${p.file}</div>`;
+      const del = document.createElement('button'); del.className='del'; del.textContent='Delete';
+      del.onclick = async ()=>{ if (!confirm('Delete this photo?')) return; const r = await fetch('/api/delete-photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:p.file}), credentials: 'same-origin'}); const j = await r.json(); if (j.success){ el.remove(); } else alert('Error: '+(j.error||'unknown')); };
+      el.appendChild(del); root.appendChild(el);
+    });
+  }
+
+  // Admin photo upload handler
+  const adminPhotoForm = document.getElementById('adminPhotoForm');
+  adminPhotoForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const fileInput = document.getElementById('adminPhotoFile');
+    const msg = document.getElementById('uploadMsg');
+    if (!fileInput.files || fileInput.files.length === 0) { msg.textContent = 'Choose a file'; return; }
+    const fd = new FormData();
+    fd.append('photo', fileInput.files[0]);
+    try {
+      msg.textContent = 'Uploading...';
+      const res = await fetch('/api/upload-photo', { method: 'POST', body: fd, credentials: 'same-origin' });
+      const j = await res.json();
+      if (j.success) {
+        msg.textContent = 'Uploaded';
+        fileInput.value = '';
+        loadPhotos();
+        setTimeout(()=>{ msg.textContent = ''; }, 1500);
+      } else {
+        msg.textContent = 'Error: ' + (j.error || 'upload failed');
+      }
+    } catch (e) { msg.textContent = 'Network error'; }
+  });
+</script>
+</body>
+</html>
